@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consultoria Patrimonial Premium</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+
+  <style>
+    /* =====================================================
+       DESIGN TOKENS & RESET
+    ===================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Palette */
+      --gold:        #C9A84C;
+      --gold-light:  #E2C47A;
+      --gold-muted:  #C9A84C22;
+      --emerald:     #0B7B5A;
+      --emerald-dim: #0B7B5A44;
+      --sapphire:    #1A6ED8;
+      --sapphire-dim:#1A6ED822;
+      --bg-deep:     #060C12;
+      --bg-panel:    #0C1520;
+      --bg-card:     #111E2D;
+      --bg-card-2:   #152236;
+      --border:      rgba(255,255,255,0.07);
+      --border-gold: rgba(201,168,76,0.3);
+      --text-primary:#F0EDE6;
+      --text-muted:  #8A99AA;
+      --text-dim:    #4A5B6C;
+
+      /* Typography */
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      /* Layout */
+      --container-max: 1280px;
+      --section-pad: clamp(5rem, 8vw, 7rem) clamp(1.25rem, 4vw, 3rem);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================
+       UTILITY
+    ===================================================== */
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 3rem);
+    }
+
+    /* =====================================================
+       ATMOSPHERE — background layers
+    ===================================================== */
+    .hero {
+      position: relative;
+      padding: var(--section-pad);
+      padding-bottom: 0;
+      isolation: isolate;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Grid texture */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 20%, transparent 100%);
+      z-index: -3;
+    }
+
+    /* Radial glow accents */
+    .atmo-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -2;
+      pointer-events: none;
+    }
+    .atmo-glow--gold {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+      top: -120px; left: -80px;
+    }
+    .atmo-glow--emerald {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(11,123,90,0.1) 0%, transparent 70%);
+      top: 20%; right: -100px;
+    }
+    .atmo-glow--sapphire {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(26,110,216,0.08) 0%, transparent 70%);
+      bottom: 10%; left: 30%;
+    }
+
+    /* Noise grain overlay */
+    .atmo-grain {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px;
+      pointer-events: none;
+    }
+
+    /* =====================================================
+       HERO LAYOUT
+    ===================================================== */
+    .hero__inner {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 5vw, 5rem);
+      align-items: center;
+    }
+
+    /* =====================================================
+       LEFT — CONTENT
+    ===================================================== */
+    .hero__content {
+      animation: fadeSlideUp 0.9s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Eyebrow */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-muted);
+      border: 1px solid var(--border-gold);
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    .eyebrow i { font-size: 0.7rem; }
+
+    /* Heading */
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+      color: var(--text-primary);
+    }
+    .hero__title em {
+      font-style: italic;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Subtitle */
+    .hero__subtitle {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 2.25rem;
+      font-weight: 300;
+    }
+
+    /* CTA Buttons */
+    .hero__actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s cubic-bezier(0.22,1,0.36,1);
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    /* Gold primary button */
+    .btn--gold {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: #0C0A06;
+      border: none;
+      box-shadow: 0 4px 24px rgba(201,168,76,0.25), 0 1px 2px rgba(0,0,0,0.4);
+    }
+    .btn--gold::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0);
+      transition: background 0.25s;
+    }
+    .btn--gold:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,168,76,0.35), 0 2px 4px rgba(0,0,0,0.4); }
+    .btn--gold:hover::before { background: rgba(255,255,255,0.08); }
+    .btn--gold:active { transform: translateY(0); }
+
+    /* Ghost secondary button */
+    .btn--ghost {
+      background: rgba(255,255,255,0.04);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .btn--ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.14); transform: translateY(-2px); }
+    .btn--ghost:active { transform: translateY(0); }
+
+    /* Credentials bar */
+    .hero__credentials {
+      display: flex;
+      gap: clamp(1.25rem, 3vw, 2.5rem);
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .credential { display: flex; flex-direction: column; gap: 2px; }
+    .credential strong {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2vw, 1.65rem);
+      font-weight: 600;
+      background: linear-gradient(135deg, #fff 0%, var(--text-muted) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .credential span { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase; }
+
+    /* =====================================================
+       RIGHT — PREMIUM DASHBOARD VISUAL
+    ===================================================== */
+    .hero__visual {
+      animation: fadeSlideUp 0.9s 0.15s cubic-bezier(0.22,1,0.36,1) both;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Main dashboard card */
+    .dash-card {
+      background: linear-gradient(160deg, rgba(21,34,54,0.95) 0%, rgba(11,20,33,0.98) 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 24px 18px;
+      backdrop-filter: blur(20px);
+      box-shadow:
+        0 2px 1px rgba(255,255,255,0.04) inset,
+        0 40px 80px rgba(0,0,0,0.5),
+        0 0 0 1px rgba(255,255,255,0.04);
+      position: relative;
+      overflow: hidden;
+    }
+    /* Top shimmer line */
+    .dash-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 10%; right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.5), transparent);
+    }
+
+    /* Dashboard header */
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    .dash-header__left {}
+    .dash-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .dash-value {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .dash-value span { font-size: 1rem; font-weight: 400; opacity: 0.6; margin-right: 2px; }
+
+    /* Period selector tabs */
+    .period-tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 8px;
+      padding: 3px;
+      border: 1px solid var(--border);
+    }
+    .period-tab {
+      font-size: 0.68rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: all 0.2s;
+      border: none;
+      background: none;
+      font-family: var(--font-body);
+    }
+    .period-tab.active { background: var(--bg-card-2); color: var(--gold); border: 1px solid var(--border-gold); }
+    .period-tab:hover:not(.active) { color: var(--text-muted); }
+
+    /* Badge: return */
+    .return-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #34D399;
+      background: rgba(52,211,153,0.1);
+      border: 1px solid rgba(52,211,153,0.2);
+      border-radius: 100px;
+      padding: 4px 10px;
+      margin-top: 6px;
+    }
+    .return-badge i { font-size: 0.65rem; }
+
+    /* Chart container */
+    .chart-wrap {
+      position: relative;
+      height: 148px;
+      margin: 0 -4px 8px;
+    }
+
+    /* Chart tooltip pill */
+    .chart-tooltip-pill {
+      position: absolute;
+      top: 8px; right: 8px;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.68rem;
+      color: var(--gold-light);
+      pointer-events: none;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Mini metric row */
+    .dash-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .metric-pill {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .metric-pill:hover { border-color: rgba(255,255,255,0.12); background: rgba(255,255,255,0.05); }
+    .metric-pill__label { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 5px; }
+    .metric-pill__value { font-size: 0.9rem; font-weight: 500; color: var(--text-primary); }
+    .metric-pill__value.up   { color: #34D399; }
+    .metric-pill__value.down { color: #F87171; }
+
+    /* Allocation donut section */
+    .allocation-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .alloc-donut-wrap {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+    }
+    .alloc-donut-wrap canvas { width: 72px !important; height: 72px !important; }
+    .alloc-donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .alloc-donut-center strong { font-size: 0.65rem; font-weight: 500; color: var(--text-primary); }
+    .alloc-donut-center span  { font-size: 0.52rem; color: var(--text-dim); }
+
+    .alloc-items { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .alloc-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.73rem;
+    }
+    .alloc-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .alloc-name { color: var(--text-muted); flex: 1; }
+    .alloc-pct  { font-weight: 500; color: var(--text-primary); }
+    .alloc-bar-wrap { width: 56px; height: 3px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden; }
+    .alloc-bar { height: 100%; border-radius: 2px; transition: width 1.4s cubic-bezier(0.22,1,0.36,1); }
+
+    /* =====================================================
+       FLOATING CARDS (right column secondary)
+    ===================================================== */
+    .float-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .float-card {
+      background: linear-gradient(150deg, rgba(17,30,45,0.9) 0%, rgba(10,18,30,0.95) 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.03) inset;
+      transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), border-color 0.25s;
+      cursor: default;
+    }
+    .float-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.12); }
+
+    .float-card__icon {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+    .float-card__icon--gold    { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid var(--border-gold); }
+    .float-card__icon--emerald { background: rgba(11,123,90,0.15); color: #34D399; border: 1px solid rgba(52,211,153,0.2); }
+    .float-card__icon--sapphire{ background: rgba(26,110,216,0.15); color: #60A5FA; border: 1px solid rgba(96,165,250,0.2); }
+    .float-card__icon--rose    { background: rgba(251,113,133,0.1); color: #FB7185; border: 1px solid rgba(251,113,133,0.2); }
+
+    .float-card__label { font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 3px; }
+    .float-card__value { font-size: 1.05rem; font-weight: 500; color: var(--text-primary); }
+    .float-card__delta { font-size: 0.68rem; color: #34D399; margin-top: 2px; }
+    .float-card__delta.neg { color: #F87171; }
+
+    /* CFP seal */
+    .cfp-seal {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(201,168,76,0.04) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 12px 16px;
+      backdrop-filter: blur(12px);
+    }
+    .cfp-seal__icon { font-size: 1.3rem; color: var(--gold); }
+    .cfp-seal__text strong { display: block; font-size: 0.78rem; font-weight: 500; color: var(--gold-light); }
+    .cfp-seal__text span   { font-size: 0.63rem; color: var(--text-muted); }
+
+    /* =====================================================
+       TRUST BAR
+    ===================================================== */
+    .hero__trustbar {
+      margin-top: clamp(3rem, 5vw, 4.5rem);
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .trustbar__label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+    .trustbar__items {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .trustbar__items span {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-dim);
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+    .trustbar__items span:hover { color: var(--text-muted); }
+    .trustbar__divider {
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: var(--text-dim);
+      opacity: 0.4;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+    @media (max-width: 900px) {
+      .hero__inner { grid-template-columns: 1fr; }
+      .hero__visual { order: -1; }
+      .float-cards { grid-template-columns: repeat(4, 1fr); }
+      .cfp-seal { display: none; }
+    }
+    @media (max-width: 640px) {
+      .float-cards { grid-template-columns: 1fr 1fr; }
+      .hero__actions { flex-direction: column; }
+      .btn { justify-content: center; }
+    }
+
+    /* =====================================================
+       LIVE PULSE DOT (status indicator)
+    ===================================================== */
+    .live-dot {
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 0 0 rgba(52,211,153,0.4);
+      animation: pulse 2s infinite;
+      vertical-align: middle;
+      margin-right: 5px;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0   rgba(52,211,153,0.5); }
+      70%  { box-shadow: 0 0 0 6px rgba(52,211,153,0);   }
+      100% { box-shadow: 0 0 0 0   rgba(52,211,153,0);   }
+    }
+
+    /* Number counter animation */
+    .count-up { opacity: 0; animation: countIn 0.5s 1.2s forwards; }
+    @keyframes countIn { to { opacity: 1; } }
+
+  </style>
+</head>
+<body>
+
+<section class="hero" id="hero" aria-label="Hero principal">
+
+  <!-- Atmosphere layers -->
+  <div class="atmo-glow atmo-glow--gold"    aria-hidden="true"></div>
+  <div class="atmo-glow atmo-glow--emerald" aria-hidden="true"></div>
+  <div class="atmo-glow atmo-glow--sapphire"aria-hidden="true"></div>
+  <div class="atmo-grain"                   aria-hidden="true"></div>
+
+  <!-- ─── MAIN GRID ─── -->
+  <div class="container hero__inner">
+
+    <!-- ═══════════════════════════════════
+         LEFT COLUMN — COPY
+    ════════════════════════════════════ -->
+    <div class="hero__content">
+
+      <span class="eyebrow">
+        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+        Consultoria independente · CVM autorizado
+      </span>
+
+      <h1 class="hero__title">
+        Decisões patrimoniais que<br>
+        <em>resistem</em> ao tempo.
+      </h1>
+
+      <p class="hero__subtitle">
+        Estratégia financeira sob medida para famílias e empresários que entendem
+        que preservar capital é tão importante quanto multiplicá-lo. Clareza,
+        método e visão de longo prazo — sem conflito de interesse.
+      </p>
+
+      <div class="hero__actions">
+        <a href="#contato" class="btn btn--gold">
+          <span>Quero meu diagnóstico</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a href="#servicos" class="btn btn--ghost">
+          <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
+          <span>Conhecer o método</span>
+        </a>
+      </div>
+
+      <div class="hero__credentials">
+        <div class="credential">
+          <strong class="count-up" data-target="18" data-prefix="+">+18</strong>
+          <span>anos de mercado</span>
+        </div>
+        <div class="credential">
+          <strong class="count-up" data-prefix="R$ " data-suffix=" Bi" data-target="2.4">R$ 2,4 Bi</strong>
+          <span>sob orientação</span>
+        </div>
+        <div class="credential">
+          <strong class="count-up" data-target="340" data-suffix="+">340+</strong>
+          <span>famílias atendidas</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════
+         RIGHT COLUMN — DASHBOARD VISUAL
+    ════════════════════════════════════ -->
+    <aside class="hero__visual" aria-hidden="true">
+
+      <!-- ── MAIN DASHBOARD CARD ── -->
+      <div class="dash-card">
+
+        <!-- Header: value + period tabs -->
+        <div class="dash-header">
+          <div class="dash-header__left">
+            <div class="dash-label">
+              <span class="live-dot"></span>Patrimônio consolidado
+            </div>
+            <div class="dash-value"><span>R$</span>8.420.317</div>
+            <div class="return-badge">
+              <i class="fa-solid fa-arrow-trend-up"></i>
+              +14,7% no ano
+            </div>
+          </div>
+          <div class="period-tabs">
+            <button class="period-tab">1M</button>
+            <button class="period-tab">6M</button>
+            <button class="period-tab active">1A</button>
+            <button class="period-tab">3A</button>
+          </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="chart-wrap">
+          <canvas id="mainChart" role="img" aria-label="Gráfico de crescimento patrimonial — evolução ao longo do ano com alta de 14,7%">Patrimônio cresceu 14,7% no período.</canvas>
+          <div class="chart-tooltip-pill">Dez/2024 · R$ 8,42M</div>
+        </div>
+
+        <!-- Mini metrics -->
+        <div class="dash-metrics">
+          <div class="metric-pill">
+            <div class="metric-pill__label">CDI acum.</div>
+            <div class="metric-pill__value up">+10,9%</div>
+          </div>
+          <div class="metric-pill">
+            <div class="metric-pill__label">IPCA</div>
+            <div class="metric-pill__value">+4,8%</div>
+          </div>
+          <div class="metric-pill">
+            <div class="metric-pill__label">vs. benchmark</div>
+            <div class="metric-pill__value up">+3,8pp</div>
+          </div>
+        </div>
+
+        <!-- Allocation donut + bars -->
+        <div class="allocation-row">
+          <div class="alloc-donut-wrap">
+            <canvas id="donutChart" role="img" aria-label="Alocação: 42% renda fixa, 28% variável, 30% internacional">Alocação do portfólio por classe de ativo.</canvas>
+            <div class="alloc-donut-center">
+              <strong>3 classes</strong>
+              <span>ativos</span>
+            </div>
+          </div>
+
+          <div class="alloc-items">
+            <div class="alloc-item">
+              <div class="alloc-dot" style="background:#C9A84C;"></div>
+              <div class="alloc-name">Renda Fixa</div>
+              <div class="alloc-pct">42%</div>
+              <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:0%;background:#C9A84C;" data-w="42%"></div></div>
+            </div>
+            <div class="alloc-item">
+              <div class="alloc-dot" style="background:#34D399;"></div>
+              <div class="alloc-name">Renda Variável</div>
+              <div class="alloc-pct">28%</div>
+              <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:0%;background:#34D399;" data-w="28%"></div></div>
+            </div>
+            <div class="alloc-item">
+              <div class="alloc-dot" style="background:#60A5FA;"></div>
+              <div class="alloc-name">Internacional</div>
+              <div class="alloc-pct">30%</div>
+              <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:0%;background:#60A5FA;" data-w="30%"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /dash-card -->
+
+      <!-- ── FLOATING METRIC CARDS ── -->
+      <div class="float-cards">
+
+        <div class="float-card">
+          <div class="float-card__icon float-card__icon--gold">
+            <i class="fa-solid fa-landmark"></i>
+          </div>
+          <div class="float-card__label">Renda mensal</div>
+          <div class="float-card__value">R$ 38.400</div>
+          <div class="float-card__delta"><i class="fa-solid fa-arrow-up fa-xs"></i> +6,2% a.a.</div>
+        </div>
+
+        <div class="float-card">
+          <div class="float-card__icon float-card__icon--emerald">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div class="float-card__label">Reserva de emergência</div>
+          <div class="float-card__value">100%</div>
+          <div class="float-card__delta"><i class="fa-solid fa-check fa-xs"></i> 12 meses cobertos</div>
+        </div>
+
+        <div class="float-card">
+          <div class="float-card__icon float-card__icon--sapphire">
+            <i class="fa-solid fa-globe"></i>
+          </div>
+          <div class="float-card__label">Exposição exterior</div>
+          <div class="float-card__value">USD / EUR</div>
+          <div class="float-card__delta"><i class="fa-solid fa-arrow-up fa-xs"></i> Hedge ativo</div>
+        </div>
+
+        <div class="float-card">
+          <div class="float-card__icon float-card__icon--rose">
+            <i class="fa-solid fa-chart-pie"></i>
+          </div>
+          <div class="float-card__label">Volatilidade</div>
+          <div class="float-card__value">3,4% a.a.</div>
+          <div class="float-card__delta neg"><i class="fa-solid fa-arrow-down fa-xs"></i> Baixo risco</div>
+        </div>
+
+      </div><!-- /float-cards -->
+
+      <!-- CFP Seal -->
+      <div class="cfp-seal">
+        <div class="cfp-seal__icon"><i class="fa-solid fa-award"></i></div>
+        <div class="cfp-seal__text">
+          <strong>CFP® — Certified Financial Planner</strong>
+          <span>Certificação internacional · PLANEJAR · CVM</span>
+        </div>
+      </div>
+
+    </aside>
+  </div><!-- /hero__inner -->
+
+  <!-- ─── TRUST BAR ─── -->
+  <div class="container hero__trustbar">
+    <span class="trustbar__label">Reconhecido por</span>
+    <div class="trustbar__items">
+      <span>Valor Econômico</span>
+      <span class="trustbar__divider" aria-hidden="true"></span>
+      <span>Exame Invest</span>
+      <span class="trustbar__divider" aria-hidden="true"></span>
+      <span>InfoMoney</span>
+      <span class="trustbar__divider" aria-hidden="true"></span>
+      <span>Money Times</span>
+      <span class="trustbar__divider" aria-hidden="true"></span>
+      <span>Forbes Brasil</span>
+    </div>
+  </div>
+
+</section>
+
+<script>
+/* ============================================================
+   CHART.JS — Main Area Chart
+   ============================================================ */
+(function() {
+  var ctx = document.getElementById('mainChart').getContext('2d');
+
+  // Realistic monthly portfolio data (Jan–Dec)
+  var labels = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  var data   = [7340000, 7410000, 7390000, 7520000, 7600000, 7750000, 7820000, 7900000, 8050000, 8120000, 8280000, 8420317];
+  var bench  = [7340000, 7390000, 7420000, 7460000, 7510000, 7580000, 7630000, 7680000, 7730000, 7780000, 7830000, 7880000];
+
+  // Gradient fill for portfolio line
+  var grad = ctx.createLinearGradient(0, 0, 0, 148);
+  grad.addColorStop(0,   'rgba(52,211,153,0.28)');
+  grad.addColorStop(0.6, 'rgba(52,211,153,0.06)');
+  grad.addColorStop(1,   'rgba(52,211,153,0)');
+
+  var gradBench = ctx.createLinearGradient(0, 0, 0, 148);
+  gradBench.addColorStop(0, 'rgba(96,165,250,0.06)');
+  gradBench.addColorStop(1, 'rgba(96,165,250,0)');
+
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: 'Portfólio',
+          data: data,
+          borderColor: '#34D399',
+          borderWidth: 2,
+          pointRadius: 0,
+          pointHoverRadius: 5,
+          pointHoverBackgroundColor: '#34D399',
+          pointHoverBorderColor: '#111E2D',
+          pointHoverBorderWidth: 2,
+          tension: 0.42,
+          fill: true,
+          backgroundColor: grad
+        },
+        {
+          label: 'CDI',
+          data: bench,
+          borderColor: 'rgba(96,165,250,0.55)',
+          borderWidth: 1.5,
+          borderDash: [4, 4],
+          pointRadius: 0,
+          pointHoverRadius: 0,
+          tension: 0.42,
+          fill: true,
+          backgroundColor: gradBench
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: 'rgba(10,18,30,0.95)',
+          borderColor: 'rgba(52,211,153,0.25)',
+          borderWidth: 1,
+          padding: 10,
+          titleColor: '#8A99AA',
+          titleFont: { family: "'DM Sans', sans-serif", size: 11 },
+          bodyColor: '#F0EDE6',
+          bodyFont: { family: "'DM Sans', sans-serif", size: 12, weight: '500' },
+          callbacks: {
+            label: function(ctx) {
+              var v = ctx.parsed.y;
+              return ' R$ ' + (v/1000000).toFixed(2).replace('.', ',') + 'M';
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { color: 'rgba(255,255,255,0.04)', drawBorder: false },
+          ticks: {
+            color: '#4A5B6C',
+            font: { family: "'DM Sans', sans-serif", size: 10 },
+            maxRotation: 0
+          }
+        },
+        y: {
+          display: false,
+          min: 7100000,
+          max: 8600000
+        }
+      }
+    }
+  });
+})();
+
+/* ============================================================
+   CHART.JS — Donut Chart
+   ============================================================ */
+(function() {
+  var ctx = document.getElementById('donutChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      datasets: [{
+        data: [42, 28, 30],
+        backgroundColor: ['#C9A84C', '#34D399', '#60A5FA'],
+        borderColor: 'transparent',
+        borderWidth: 0,
+        hoverOffset: 4
+      }]
+    },
+    options: {
+      responsive: false,
+      cutout: '72%',
+      plugins: { legend: { display: false }, tooltip: { enabled: false } }
+    }
+  });
+})();
+
+/* ============================================================
+   ANIMATE ALLOCATION BARS
+   ============================================================ */
+(function() {
+  var bars = document.querySelectorAll('.alloc-bar[data-w]');
+  var observed = false;
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting && !observed) {
+        observed = true;
+        setTimeout(function() {
+          bars.forEach(function(bar) {
+            bar.style.width = bar.getAttribute('data-w');
+          });
+        }, 400);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  if (bars.length) observer.observe(bars[0]);
+})();
+
+/* ============================================================
+   PERIOD TAB INTERACTION
+   ============================================================ */
+(function() {
+  var tabs = document.querySelectorAll('.period-tab');
+  tabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      tabs.forEach(function(t) { t.classList.remove('active'); });
+      tab.classList.add('active');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

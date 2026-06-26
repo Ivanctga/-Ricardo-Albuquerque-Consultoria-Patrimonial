@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ============================================
+         SEO & METADATA
+    ============================================ -->
+    <title>Ricardo Albuquerque | Consultoria Financeira Patrimonial Premium</title>
+    <meta name="description"
+        content="Consultoria financeira independente para famílias e empresários que desejam preservar, multiplicar e blindar seu patrimônio com estratégia, transparência e visão de longo prazo.">
+    <meta name="author" content="Ricardo Albuquerque Consultoria">
+    <meta name="keywords"
+        content="consultoria financeira, planejamento patrimonial, gestão de investimentos, family office, aposentadoria">
+
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.png" type="image/png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ricardo Albuquerque | Consultoria Financeira Patrimonial Premium">
+    <meta property="og:description"
+        content="Estratégia patrimonial sob medida para quem busca clareza, segurança e crescimento.">
+
+    <!-- ============================================
+         TIPOGRAFIA — Google Fonts
+         Fraunces: serifa moderna editorial (display)
+         Inter Tight: sans-serif refinada (corpo)
+    ============================================ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter+Tight:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- ============================================
+         ÍCONES — Font Awesome 6
+    ============================================ -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- ============================================
+         FOLHA DE ESTILO PRINCIPAL
+    ============================================ -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- ============================================
+         CABEÇALHO / NAVEGAÇÃO
+    ============================================ -->
+    <header class="header" id="header">
+        <div class="container header__inner">
+            <a href="#hero" class="logo" aria-label="Ricardo Albuquerque — Consultoria Financeira">
+                <span class="logo__mark">RA</span>
+                <span class="logo__text">
+                    <strong>Ricardo Albuquerque</strong>
+                    <em>Consultoria Patrimonial</em>
+                </span>
+            </a>
+
+            <nav class="nav" aria-label="Navegação principal">
+                <ul class="nav__list" id="navList">
+                    <li><a href="#sobre" class="nav__link">Sobre</a></li>
+                    <li><a href="#servicos" class="nav__link">Serviços</a></li>
+                    <li><a href="#beneficios" class="nav__link">Diferenciais</a></li>
+                    <li><a href="#depoimentos" class="nav__link">Clientes</a></li>
+                    <li><a href="#contato" class="nav__link">Contato</a></li>
+                </ul>
+            </nav>
+
+            <a href="#contato" class="btn btn--gold btn--sm header__cta">
+                <span>Agendar diagnóstico</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ============================================
+             1. HERO SECTION
+        ============================================ -->
+        <section class="hero" id="hero">
+            <!-- Atmosfera de fundo: malha de gradientes + ruído -->
+            <div class="hero__atmosphere" aria-hidden="true">
+                <div class="hero__glow hero__glow--1"></div>
+                <div class="hero__glow hero__glow--2"></div>
+                <div class="hero__grid"></div>
+            </div>
+
+            <div class="container hero__inner">
+                <div class="hero__content">
+                    <span class="eyebrow">
+                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                        Consultoria independente · CVM autorizado
+                    </span>
+
+                    <h1 class="hero__title">
+                        Decisões patrimoniais que <em>resistem</em> ao tempo.
+                    </h1>
+
+                    <p class="hero__subtitle">
+                        Estratégia financeira sob medida para famílias e empresários que entendem
+                        que preservar capital é tão importante quanto multiplicá-lo. Clareza,
+                        método e visão de longo prazo — sem conflito de interesse.
+                    </p>
+
+                    <div class="hero__actions">
+                        <a href="#contato" class="btn btn--gold">
+                            <span>Quero meu diagnóstico</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="#servicos" class="btn btn--ghost">
+                            <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
+                            <span>Conhecer o método</span>
+                        </a>
+                    </div>
+
+                    <!-- Indicadores de credibilidade -->
+                    <div class="hero__credentials">
+                        <div class="credential">
+                            <strong>+18</strong>
+                            <span>anos de mercado</span>
+                        </div>
+                        <div class="credential">
+                            <strong>R$ 2,4 Bi</strong>
+                            <span>sob orientação</span>
+                        </div>
+                        <div class="credential">
+                            <strong>340+</strong>
+                            <span>famílias atendidas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Painel visual do hero: card de portfólio simulado -->
+                <aside class="hero__visual" aria-hidden="true">
+                    <div class="visual-card">
+                        <div class="visual-card__header">
+                            <div>
+                                <span class="visual-card__label">Patrimônio consolidado</span>
+                                <strong class="visual-card__value">R$ 8.420.317</strong>
+                            </div>
+                            <span class="badge badge--up">
+                                <i class="fa-solid fa-arrow-trend-up"></i> +14,7%
+                            </span>
+                        </div>
+
+                        <!-- Gráfico SVG decorativo -->
+                        <svg class="visual-card__chart" viewBox="0 0 320 110" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#0E7C5C" stop-opacity="0.45" />
+                                    <stop offset="100%" stop-color="#0E7C5C" stop-opacity="0" />
+                                </linearGradient>
+                            </defs>
+                            <path
+                                d="M0,85 C40,70 60,80 90,60 C120,40 150,55 180,35 C210,15 250,25 290,12 L320,8 L320,110 L0,110 Z"
+                                fill="url(#chartFill)" />
+                            <path d="M0,85 C40,70 60,80 90,60 C120,40 150,55 180,35 C210,15 250,25 290,12 L320,8"
+                                fill="none" stroke="#0E7C5C" stroke-width="2.2" stroke-linecap="round" />
+                        </svg>
+
+                        <div class="visual-card__legend">
+                            <div><span class="dot dot--gold"></span> Renda Fixa <strong>42%</strong></div>
+                            <div><span class="dot dot--green"></span> Variável <strong>28%</strong></div>
+                            <div><span class="dot dot--blue"></span> Internacional <strong>30%</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Selo de confiança flutuante -->
+                    <div class="floating-seal">
+                        <i class="fa-solid fa-award" aria-hidden="true"></i>
+                        <div>
+                            <strong>CFP®</strong>
+                            <span>Certificação Internacional</span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Faixa de logos de credibilidade -->
+            <div class="container hero__trustbar">
+                <span class="trustbar__label">Reconhecido por veículos do mercado</span>
+                <div class="trustbar__items">
+                    <span>Valor Econômico</span>
+                    <span class="trustbar__divider"></span>
+                    <span>Exame Invest</span>
+                    <span class="trustbar__divider"></span>
+                    <span>InfoMoney</span>
+                    <span class="trustbar__divider"></span>
+                    <span>Money Times</span>
+                    <span class="trustbar__divider"></span>
+                    <span>Forbes Brasil</span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================
+             2. SOBRE O CONSULTOR
+        ============================================ -->
+        <section class="section about" id="sobre">
+            <div class="container about__grid">
+                <div class="about__media">
+                    <!-- Imagem ilustrativa profissional (Unsplash, livre uso comercial) -->
+                    <div class="about__photo">
+                        <img src="assets/img/sobre.jpg" alt="Ricardo Albuquerque, consultor financeiro certificado"
+                            loading="lazy">
+                    </div>
+                    <div class="about__quote">
+                        <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
+                        <p>Riqueza real não é o que você acumula. É o que você consegue manter — e fazer trabalhar a seu
+                            favor por gerações.</p>
+                    </div>
+                </div>
+
+                <div class="about__content">
+                    <span class="eyebrow eyebrow--dark">
+                        <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+                        Sobre o consultor
+                    </span>
+
+                    <h2 class="section__title">
+                        Dezoito anos traduzindo <em>complexidade</em><br>
+                        em decisões claras.
+                    </h2>
+
+                    <p class="about__lead">
+                        Começou no mercado em 2007 como analista de renda variável em uma das maiores
+                        corretoras do país. Passou pela mesa proprietária de um banco internacional,
+                        atendeu family offices de alto patrimônio e, em 2018, fundou sua consultoria
+                        independente — com uma convicção: <strong>o cliente precisa estar do mesmo lado da mesa que o
+                            consultor.</strong>
+                    </p>
+
+                    <div class="about__pillars">
+                        <div class="pillar">
+                            <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                            <div>
+                                <h3>Missão</h3>
+                                <p>Devolver ao cliente o controle sobre o próprio patrimônio através de método,
+                                    transparência e horizonte de longo prazo.</p>
+                            </div>
+                        </div>
+                        <div class="pillar">
+                            <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+                            <div>
+                                <h3>Modelo</h3>
+                                <p>Remuneração fee-based — pagamos para advogar pelo seu interesse, não para empurrar
+                                    produtos com comissão.</p>
+                            </div>
+                        </div>
+                        <div class="pillar">
+                            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                            <div>
+                                <h3>Credenciais</h3>
+                                <p>Certificação CFP® · CGA Anbima · MBA em Finanças (Insper) · Autorização CVM como
+                                    consultor de valores mobiliários.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#contato" class="link-arrow">
+                        Marcar uma conversa inicial sem compromisso
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================
+             3. SERVIÇOS OFERECIDOS
+        ============================================ -->
+        <section class="section services" id="servicos">
+            <div class="container">
+                <header class="section__header">
+                    <span class="eyebrow eyebrow--dark">
+                        <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+                        Serviços
+                    </span>
+                    <h2 class="section__title">
+                        Soluções desenhadas para cada<br>
+                        <em>estágio da sua jornada patrimonial.</em>
+                    </h2>
+                    <p class="section__subtitle">
+                        Não trabalhamos com pacotes prontos. Cada mandato é construído a partir de um
+                        diagnóstico profundo do seu momento, dos seus objetivos e da sua tolerância a risco.
+                    </p>
+                </header>
+
+                <div class="services__grid">
+                    <!-- Card 1 -->
+                    <article class="service-card">
+                        <div class="service-card__icon"><i class="fa-solid fa-chart-pie"></i></div>
+                        <h3 class="service-card__title">Planejamento Financeiro</h3>
+                        <p class="service-card__text">
+                            Diagnóstico 360°, metas estruturadas, orçamento estratégico e plano de
+                            execução com horizonte de 5, 10 e 20 anos.
+                        </p>
+                        <ul class="service-card__list">
+                            <li><i class="fa-solid fa-check"></i> Mapa financeiro personalizado</li>
+                            <li><i class="fa-solid fa-check"></i> Reserva de emergência calibrada</li>
+                            <li><i class="fa-solid fa-check"></i> Acompanhamento trimestral</li>
+                        </ul>
+                    </article>
+
+                    <!-- Card 2 — destaque -->
+                    <article class="service-card service-card--featured">
+                        <span class="service-card__badge">Mais procurado</span>
+                        <div class="service-card__icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                        <h3 class="service-card__title">Consultoria de Investimentos</h3>
+                        <p class="service-card__text">
+                            Carteira proprietária construída sob mandato CVM — sem conflito,
+                            sem rebate, sem produto empurrado.
+                        </p>
+                        <ul class="service-card__list">
+                            <li><i class="fa-solid fa-check"></i> Alocação multi-classe global</li>
+                            <li><i class="fa-solid fa-check"></i> Rebalanceamento sistemático</li>
+                            <li><i class="fa-solid fa-check"></i> Otimização tributária</li>
+                        </ul>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="service-card">
+                        <div class="service-card__icon"><i class="fa-solid fa-landmark"></i></div>
+                        <h3 class="service-card__title">Gestão Patrimonial</h3>
+                        <p class="service-card__text">
+                            Estruturação completa para grandes patrimônios — holding familiar,
+                            sucessão e blindagem jurídica integradas.
+                        </p>
+                        <ul class="service-card__list">
+                            <li><i class="fa-solid fa-check"></i> Holding patrimonial</li>
+                            <li><i class="fa-solid fa-check"></i> Planejamento sucessório</li>
+                            <li><i class="fa-solid fa-check"></i> Diversificação internacional</li>
+                        </ul>
+                    </article>
+
+                    <!-- Card 4 -->
+                    <article class="service-card">
+                        <div class="service-card__icon"><i class="fa-solid fa-list-check"></i></div>
+                        <h3 class="service-card__title">Organização Financeira</h3>
+                        <p class="service-card__text">
+                            Para quem ainda não tem clareza sobre o próprio dinheiro. Recolocamos
+                            ordem antes de pensar em rentabilidade.
+                        </p>
+                        <ul class="service-card__list">
+                            <li><i class="fa-solid fa-check"></i> Mapeamento de receitas/gastos</li>
+                            <li><i class="fa-solid fa-check"></i> Quitação inteligente de dívidas</li>
+                            <li><i class="fa-solid fa-check"></i> Construção de fluxo positivo</li>
+                        </ul>
+                    </article>
+
+                    <!-- Card 5 -->
+                    <article class="service-card">
+                        <div class="service-card__icon"><i class="fa-solid fa-umbrella-beach"></i></div>
+                        <h3 class="service-card__title">Aposentadoria Estratégica</h3>
+                        <p class="service-card__text">
+                            Construção do seu retiro definitivo — independência financeira com
+                            renda passiva indexada à inflação.
+                        </p>
+                        <ul class="service-card__list">
+                            <li><i class="fa-solid fa-check"></i> Cálculo do número FIRE</li>
+                            <li><i class="fa-solid fa-check"></i> Estratégia de descumulação</li>
+                            <li><i class="fa-solid fa-check"></i> Previdência otimizada</li>
+                        </ul>
+                    </article>
+
+                    <!-- Card 6 -->
+                    <article class="service-card">
+                        <div class="service-card__icon"><i class="fa-solid fa-building-columns"></i></div>
+                        <h3 class="service-card__title">Consultoria Empresarial</h3>
+                        <p class="service-card__text">
+                            Para sócios e empresários: separação saudável entre pessoa física e jurídica,
+                            pro labore eficiente e reserva corporativa.
+                        </p>
+                        <ul class="service-card__list">
+                            <li><i class="fa-solid fa-check"></i> Reserva corporativa</li>
+                            <li><i class="fa-solid fa-check"></i> Pró-labore otimizado</li>
+                            <li><i class="fa-solid fa-check"></i> Caixa estratégico da PJ</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================
+             4. BENEFÍCIOS
+        ============================================ -->
+        <section class="section benefits" id="beneficios">
+            <div class="benefits__bg" aria-hidden="true"></div>
+            <div class="container">
+                <header class="section__header section__header--light">
+                    <span class="eyebrow eyebrow--light">
+                        <i class="fa-solid fa-gem" aria-hidden="true"></i>
+                        Diferenciais
+                    </span>
+                    <h2 class="section__title section__title--light">
+                        O que você ganha trabalhando<br>
+                        com um <em>consultor independente.</em>
+                    </h2>
+                </header>
+
+                <div class="benefits__grid">
+                    <div class="benefit">
+                        <div class="benefit__icon"><i class="fa-solid fa-handshake"></i></div>
+                        <h3>Zero conflito de interesse</h3>
+                        <p>Não recebemos rebates de produto. Nossa única fonte de receita é você — o que nos obriga a
+                            estar do seu lado.</p>
+                    </div>
+                    <div class="benefit">
+                        <div class="benefit__icon"><i class="fa-solid fa-eye"></i></div>
+                        <h3>Transparência radical</h3>
+                        <p>Você sabe exatamente quanto paga, no que está investido e por quê. Todos os relatórios
+                            disponíveis em tempo real.</p>
+                    </div>
+                    <div class="benefit">
+                        <div class="benefit__icon"><i class="fa-solid fa-route"></i></div>
+                        <h3>Estratégia de longo prazo</h3>
+                        <p>Não fazemos market timing. Construímos carteiras que atravessam ciclos e protegem você do
+                            ruído de mercado.</p>
+                    </div>
+                    <div class="benefit">
+                        <div class="benefit__icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3>Proteção patrimonial</h3>
+                        <p>Estruturas jurídicas e tributárias para preservar o que você construiu — inclusive em
+                            cenários adversos.</p>
+                    </div>
+                </div>
+
+                <!-- Faixa de estatísticas -->
+                <div class="stats">
+                    <div class="stat" data-target="340" data-suffix="+">
+                        <strong class="stat__value">0</strong>
+                        <span class="stat__label">Famílias sob orientação</span>
+                    </div>
+                    <div class="stat" data-target="98" data-suffix="%">
+                        <strong class="stat__value">0</strong>
+                        <span class="stat__label">Taxa de retenção anual</span>
+                    </div>
+                    <div class="stat" data-target="2.4" data-suffix=" Bi">
+                        <strong class="stat__value">0</strong>
+                        <span class="stat__label">Em patrimônio orientado</span>
+                    </div>
+                    <div class="stat" data-target="18" data-suffix=" anos">
+                        <strong class="stat__value">0</strong>
+                        <span class="stat__label">Atravessando ciclos</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================
+             5. DEPOIMENTOS
+        ============================================ -->
+        <section class="section testimonials" id="depoimentos">
+            <div class="container">
+                <header class="section__header">
+                    <span class="eyebrow eyebrow--dark">
+                        <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                        Quem já confia
+                    </span>
+                    <h2 class="section__title">
+                        Não é sobre nós.<br>
+                        É sobre quem <em>já vive a diferença.</em>
+                    </h2>
+                </header>
+
+                <div class="testimonials__grid">
+                    <!-- Depoimento 1 -->
+                    <article class="testimonial">
+                        <div class="testimonial__rating" aria-label="5 estrelas">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial__text">
+                            "Estávamos pulando de gerente em gerente, sempre com a sensação de
+                            estar sendo empurrados para produtos. Em 6 meses com o Ricardo,
+                            reorganizamos tudo e finalmente entendemos onde nosso dinheiro está."
+                        </p>
+                        <footer class="testimonial__author">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=160&q=80"
+                                alt="" loading="lazy">
+                            <div>
+                                <strong>Marcelo Tavares</strong>
+                                <span>Empresário · Setor Industrial</span>
+                            </div>
+                        </footer>
+                    </article>
+
+                    <!-- Depoimento 2 -->
+                    <article class="testimonial testimonial--accent">
+                        <div class="testimonial__rating" aria-label="5 estrelas">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial__text">
+                            "Recebi uma herança e estava paralisada. O Ricardo não me vendeu nada
+                            — sentou comigo, entendeu meu momento e construiu um plano que respeita
+                            meu perfil. É a primeira vez que durmo tranquila com dinheiro."
+                        </p>
+                        <footer class="testimonial__author">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80"
+                                alt="" loading="lazy">
+                            <div>
+                                <strong>Beatriz Camargo</strong>
+                                <span>Médica · Cliente desde 2022</span>
+                            </div>
+                        </footer>
+                    </article>
+
+                    <!-- Depoimento 3 -->
+                    <article class="testimonial">
+                        <div class="testimonial__rating" aria-label="5 estrelas">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial__text">
+                            "Vendi minha empresa e precisava reposicionar todo o capital. A
+                            estrutura de holding que construímos junto economizou um valor
+                            absurdo em sucessão. Trabalho sério, técnico e humano."
+                        </p>
+                        <footer class="testimonial__author">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80"
+                                alt="" loading="lazy">
+                            <div>
+                                <strong>Henrique Lobo</strong>
+                                <span>Ex-fundador · Tech</span>
+                            </div>
+                        </footer>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================
+             6. CTA INTERMEDIÁRIO
+        ============================================ -->
+        <section class="cta-banner">
+            <div class="cta-banner__bg" aria-hidden="true">
+                <div class="cta-banner__glow"></div>
+            </div>
+            <div class="container cta-banner__inner">
+                <span class="eyebrow eyebrow--light">
+                    <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>
+                    Vagas limitadas no trimestre
+                </span>
+                <h2 class="cta-banner__title">
+                    Cada ano sem estratégia é<br>
+                    <em>capital evaporando em silêncio.</em>
+                </h2>
+                <p class="cta-banner__text">
+                    Aceitamos um número restrito de novos mandatos por trimestre para
+                    manter o nível de atenção que cada cliente merece. Garanta sua conversa inicial.
+                </p>
+                <a href="#contato" class="btn btn--gold btn--lg">
+                    <span>Quero conversar com o Ricardo</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </section>
+
+
+        <!-- ============================================
+             7. FORMULÁRIO DE CONTATO
+        ============================================ -->
+        <section class="section contact" id="contato">
+            <div class="container contact__grid">
+
+                <div class="contact__info">
+                    <span class="eyebrow eyebrow--dark">
+                        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                        Diagnóstico inicial
+                    </span>
+                    <h2 class="section__title">
+                        Vamos conversar sobre<br>
+                        o seu <em>próximo passo.</em>
+                    </h2>
+                    <p class="contact__lead">
+                        Preencha o formulário ao lado. Em até 24 horas úteis, entraremos em
+                        contato para agendar uma conversa inicial sem compromisso — 100% confidencial.
+                    </p>
+
+                    <ul class="contact__list">
+                        <li>
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                            <div>
+                                <span>E-mail</span>
+                                <strong>contato@ricardoalbuquerque.com.br</strong>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                            <div>
+                                <span>WhatsApp</span>
+                                <strong>+55 (11) 99432-8810</strong>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            <div>
+                                <span>Escritório</span>
+                                <strong>Av. Brigadeiro Faria Lima, 4.221 · São Paulo</strong>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <form class="form" id="contactForm" novalidate>
+                    <div class="form__group">
+                        <label for="nome">Nome completo</label>
+                        <input type="text" id="nome" name="nome" placeholder="Como devemos te chamar?" required>
+                        <span class="form__error" data-for="nome"></span>
+                    </div>
+
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                            <span class="form__error" data-for="email"></span>
+                        </div>
+                        <div class="form__group">
+                            <label for="telefone">Telefone</label>
+                            <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required>
+                            <span class="form__error" data-for="telefone"></span>
+                        </div>
+                    </div>
+
+                    <div class="form__group">
+                        <label for="patrimonio">Faixa de patrimônio</label>
+                        <select id="patrimonio" name="patrimonio" required>
+                            <option value="">Selecione uma faixa</option>
+                            <option>Até R$ 300 mil</option>
+                            <option>R$ 300 mil — R$ 1 milhão</option>
+                            <option>R$ 1 milhão — R$ 5 milhões</option>
+                            <option>R$ 5 milhões — R$ 20 milhões</option>
+                            <option>Acima de R$ 20 milhões</option>
+                        </select>
+                        <span class="form__error" data-for="patrimonio"></span>
+                    </div>
+
+                    <div class="form__group">
+                        <label for="mensagem">Como podemos ajudar?</label>
+                        <textarea id="mensagem" name="mensagem" rows="4"
+                            placeholder="Conte um pouco do seu momento financeiro atual..." required></textarea>
+                        <span class="form__error" data-for="mensagem"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn--gold btn--full">
+                        <span>Enviar e agendar conversa</span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+
+                    <p class="form__disclaimer">
+                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                        Seus dados são tratados com sigilo absoluto, em conformidade com a LGPD.
+                    </p>
+
+                    <!-- Mensagem de sucesso (controlada via JS) -->
+                    <div class="form__success" id="formSuccess" hidden>
+                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                        <strong>Recebemos sua mensagem.</strong>
+                        <span>Entraremos em contato em até 24 horas úteis.</span>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ============================================
+         8. RODAPÉ
+    ============================================ -->
+    <footer class="footer">
+        <div class="container footer__grid">
+            <div class="footer__brand">
+                <a href="#hero" class="logo logo--light">
+                    <span class="logo__mark">RA</span>
+                    <span class="logo__text">
+                        <strong>Ricardo Albuquerque</strong>
+                        <em>Consultoria Patrimonial</em>
+                    </span>
+                </a>
+                <p class="footer__about">
+                    Consultoria financeira independente para famílias e empresários
+                    que entendem o valor de uma decisão bem informada.
+                </p>
+                <div class="footer__social">
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer__col">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#beneficios">Diferenciais</a></li>
+                    <li><a href="#depoimentos">Clientes</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__col">
+                <h4>Serviços</h4>
+                <ul>
+                    <li><a href="#servicos">Planejamento Financeiro</a></li>
+                    <li><a href="#servicos">Consultoria de Investimentos</a></li>
+                    <li><a href="#servicos">Gestão Patrimonial</a></li>
+                    <li><a href="#servicos">Aposentadoria</a></li>
+                    <li><a href="#servicos">Consultoria Empresarial</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__col">
+                <h4>Contato</h4>
+                <ul class="footer__contact">
+                    <li><i class="fa-solid fa-envelope"></i> contato@ricardoalbuquerque.com.br</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> +55 (11) 99432-8810</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Faria Lima, 4.221 · SP</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container footer__bottom">
+            <p>© 2026 Ricardo Albuquerque Consultoria Patrimonial. Todos os direitos reservados.</p>
+            <p class="footer__legal">
+                CNPJ 00.000.000/0001-00 · Consultor de Valores Mobiliários autorizado pela CVM
+            </p>
+        </div>
+    </footer>
+
+    <div class="floating-actions" aria-label="Ações rápidas">
+        <button class="floating-actions__item floating-actions__top" id="scrollTopBtn" aria-label="Voltar ao topo"
+            type="button">
+            <span class="floating-actions__icon"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></span>
+
+        </button>
+
+        <a href="https://api.whatsapp.com/send?phone=5511994328810&text=Olá%2C+gostaria+de+suporte" target="_blank"
+            rel="noopener noreferrer" class="floating-actions__item floating-actions__contact"
+            aria-label="Abrir WhatsApp para suporte">
+            <span class="floating-actions__icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>
+
+        </a>
+    </div>
+
+    <!-- ============================================
+         SCRIPT PRINCIPAL
+    ============================================ -->
+    <script src="assets/js/script.js" defer></script>
+</body>
+
+</html>
